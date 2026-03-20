@@ -1,0 +1,771 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Romeo & Juliet — Soundtrack</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Courier+Prime&display=swap" rel="stylesheet"/>
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --cream: #f5f0e8;
+    --ink: #1a1410;
+    --muted: #7a6e62;
+    --accent: #8b1a1a;
+    --border: rgba(26,20,16,0.15);
+    --cd-size: 200px;
+  }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    min-height: 100vh;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding: 2rem 1rem;
+  }
+
+  .layout {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.5rem;
+    width: 100%;
+    max-width: 900px;
+  }
+
+  .player {
+    width: 370px;
+    flex-shrink: 0;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+    box-shadow: 4px 4px 0 rgba(26,20,16,0.08);
+  }
+
+  .header {
+    padding: 1.2rem 1.5rem 0.9rem;
+    border-bottom: 1px solid var(--border);
+    text-align: center;
+  }
+
+  .header-label {
+    font-family: 'Courier Prime', monospace;
+    font-size: 10px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.2rem;
+  }
+
+  .header h1 { font-size: 1.5rem; font-weight: 300; font-style: italic; line-height: 1.1; }
+  .header h1 span { font-style: normal; font-weight: 400; color: var(--accent); }
+
+  .cd-area {
+    display: flex; justify-content: center; align-items: center;
+    padding: 1.5rem 1.5rem 1.2rem; background: var(--cream);
+  }
+
+  .cd-wrapper { position: relative; width: var(--cd-size); height: var(--cd-size); }
+
+  .cd-svg { width: 100%; height: 100%; border-radius: 50%; overflow: hidden; }
+  .cd-svg.spinning { animation: spin 8s linear infinite; }
+  @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+  .track-info { padding: 0 1.5rem 0.8rem; text-align: center; }
+
+  .track-number { font-family: 'Courier Prime', monospace; font-size: 10px; color: var(--muted); letter-spacing: 0.15em; margin-bottom: 0.2rem; }
+  .track-title { font-size: 1.15rem; font-weight: 400; font-style: italic; line-height: 1.2; margin-bottom: 0.1rem; min-height: 1.4rem; }
+  .track-artist { font-family: 'Courier Prime', monospace; font-size: 11px; color: var(--muted); letter-spacing: 0.08em; }
+
+  .progress-area { padding: 0 1.5rem 0.6rem; }
+
+  .progress-bar-bg {
+    height: 2px; background: var(--border); border-radius: 1px;
+    cursor: pointer; position: relative; margin-bottom: 0.35rem;
+  }
+
+  .progress-bar-fill { height: 100%; background: var(--ink); border-radius: 1px; width: 0%; transition: width 0.1s linear; pointer-events: none; }
+
+  .time-row { display: flex; justify-content: space-between; font-family: 'Courier Prime', monospace; font-size: 10px; color: var(--muted); }
+
+  .controls { display: flex; align-items: center; justify-content: center; gap: 1.5rem; padding: 0.6rem 1.5rem 1.2rem; }
+
+  .ctrl-btn {
+    background: none; border: none; cursor: pointer; color: var(--ink);
+    display: flex; align-items: center; justify-content: center;
+    padding: 0.4rem; border-radius: 50%; transition: background 0.15s, color 0.15s;
+  }
+
+  .ctrl-btn:hover { background: var(--cream); }
+
+  .ctrl-btn.play-btn { width: 48px; height: 48px; border: 1px solid var(--ink); background: var(--ink); color: var(--cream); }
+  .ctrl-btn.play-btn:hover { background: var(--accent); border-color: var(--accent); }
+  .ctrl-btn svg { display: block; }
+
+  .volume-area { display: flex; align-items: center; gap: 0.75rem; padding: 0 1.5rem 0.75rem; }
+  .volume-icon { color: var(--muted); flex-shrink: 0; }
+
+  .volume-slider {
+    flex: 1; -webkit-appearance: none; appearance: none;
+    height: 2px; background: var(--border); border-radius: 1px; outline: none; cursor: pointer;
+  }
+
+  .volume-slider::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 12px; border-radius: 50%; background: var(--ink); cursor: pointer; border: none; }
+  .volume-slider::-moz-range-thumb { width: 12px; height: 12px; border-radius: 50%; background: var(--ink); cursor: pointer; border: none; }
+
+  .volume-label { font-family: 'Courier Prime', monospace; font-size: 10px; color: var(--muted); min-width: 28px; text-align: right; }
+
+  .tracklist { border-top: 1px solid var(--border); max-height: 200px; overflow-y: auto; }
+  .tracklist::-webkit-scrollbar { width: 4px; }
+  .tracklist::-webkit-scrollbar-thumb { background: var(--border); }
+
+  .track-row {
+    display: flex; align-items: center; gap: 0.75rem;
+    padding: 0.55rem 1.5rem; cursor: pointer;
+    border-bottom: 1px solid var(--border); transition: background 0.1s;
+  }
+
+  .track-row:last-child { border-bottom: none; }
+  .track-row:hover { background: var(--cream); }
+  .track-row.active { background: var(--ink); color: var(--cream); }
+  .track-row.active .trow-num,
+  .track-row.active .trow-artist { color: rgba(245,240,232,0.6); }
+
+  .trow-num { font-family: 'Courier Prime', monospace; font-size: 10px; color: var(--muted); min-width: 18px; }
+  .trow-info { flex: 1; min-width: 0; }
+  .trow-title { font-size: 0.82rem; font-style: italic; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .trow-artist { font-family: 'Courier Prime', monospace; font-size: 10px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .no-file { font-family: 'Courier Prime', monospace; font-size: 9px; color: var(--muted); }
+
+  .upload-bar { padding: 0.65rem 1.5rem; border-top: 1px solid var(--border); text-align: center; background: var(--cream); }
+  .upload-bar p { font-family: 'Courier Prime', monospace; font-size: 10px; color: var(--muted); letter-spacing: 0.08em; margin-bottom: 0.4rem; }
+
+  .upload-btn {
+    display: inline-block; font-family: 'Courier Prime', monospace; font-size: 10px;
+    letter-spacing: 0.1em; text-transform: uppercase; padding: 0.35rem 1rem;
+    border: 1px solid var(--ink); background: none; color: var(--ink);
+    cursor: pointer; border-radius: 1px; transition: background 0.15s, color 0.15s;
+  }
+
+  .upload-btn:hover { background: var(--ink); color: var(--cream); }
+  #file-input { display: none; }
+
+  .side-panel {
+    flex: 1;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    box-shadow: 4px 4px 0 rgba(26,20,16,0.08);
+    overflow: hidden;
+    min-width: 0;
+  }
+
+  .side-header {
+    padding: 1rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    background: var(--cream);
+  }
+
+  .side-header-label {
+    font-family: 'Courier Prime', monospace;
+    font-size: 9px;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--muted);
+    display: block;
+    margin-bottom: 0.2rem;
+  }
+
+  .side-header-track { font-size: 1rem; font-style: italic; color: var(--ink); }
+
+  .side-body { padding: 1.5rem; }
+
+  .scene-tag {
+    display: inline-block;
+    font-family: 'Courier Prime', monospace;
+    font-size: 9px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid var(--accent);
+    padding: 2px 8px;
+    border-radius: 1px;
+    margin-bottom: 1rem;
+  }
+
+  .side-body h3 {
+    font-size: 0.8rem;
+    font-weight: 400;
+    font-family: 'Courier Prime', monospace;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.5rem;
+  }
+
+  .side-body p { font-size: 0.95rem; line-height: 1.75; color: var(--ink); margin-bottom: 1.1rem; }
+
+  .lyric-block {
+    border-left: 2px solid var(--accent);
+    padding: 0.65rem 1rem;
+    margin: 0.25rem 0 1.1rem;
+    background: var(--cream);
+  }
+
+  .lyric-line { font-family: 'Cormorant Garamond', serif; font-style: italic; font-size: 1rem; line-height: 1.65; color: var(--ink); }
+
+  .lyric-timestamp { font-family: 'Courier Prime', monospace; font-size: 9px; color: var(--muted); letter-spacing: 0.08em; margin-top: 0.4rem; }
+
+  .clickable-ts { cursor: pointer; color: var(--accent); transition: opacity 0.15s; }
+  .clickable-ts:hover { opacity: 0.7; }
+
+  .side-divider { border: none; border-top: 1px solid var(--border); margin: 0 0 1rem; }
+</style>
+</head>
+<body>
+
+<div class="layout">
+
+  <div class="player">
+    <div class="header">
+      <p class="header-label">Original Soundtrack</p>
+      <h1><span>Romeo</span> & <span>Juliet</span></h1>
+    </div>
+
+    <div class="cd-area">
+      <div class="cd-wrapper">
+        <svg id="cd-disc" class="cd-svg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <clipPath id="disc-clip"><circle cx="100" cy="100" r="99"/></clipPath>
+            <radialGradient id="disc-grad" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#2a0a0a"/>
+              <stop offset="40%" stop-color="#1a0505"/>
+              <stop offset="70%" stop-color="#0d0202"/>
+              <stop offset="100%" stop-color="#050000"/>
+            </radialGradient>
+            <radialGradient id="groove-grad" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#3d1010" stop-opacity="0"/>
+              <stop offset="60%" stop-color="#6b1a1a" stop-opacity="0.15"/>
+              <stop offset="100%" stop-color="#8b2020" stop-opacity="0.3"/>
+            </radialGradient>
+          </defs>
+
+          <g clip-path="url(#disc-clip)">
+            <circle cx="100" cy="100" r="100" fill="url(#disc-grad)"/>
+            <circle cx="100" cy="100" r="100" fill="url(#groove-grad)"/>
+
+            <circle cx="100" cy="100" r="97" fill="none" stroke="#3a0808" stroke-width="0.4" opacity="0.6"/>
+            <circle cx="100" cy="100" r="90" fill="none" stroke="#3a0808" stroke-width="0.3" opacity="0.5"/>
+            <circle cx="100" cy="100" r="83" fill="none" stroke="#3a0808" stroke-width="0.3" opacity="0.5"/>
+            <circle cx="100" cy="100" r="76" fill="none" stroke="#3a0808" stroke-width="0.3" opacity="0.4"/>
+            <circle cx="100" cy="100" r="69" fill="none" stroke="#3a0808" stroke-width="0.3" opacity="0.4"/>
+            <circle cx="100" cy="100" r="62" fill="none" stroke="#3a0808" stroke-width="0.25" opacity="0.4"/>
+            <circle cx="100" cy="100" r="55" fill="none" stroke="#3a0808" stroke-width="0.25" opacity="0.35"/>
+            <circle cx="100" cy="100" r="48" fill="none" stroke="#3a0808" stroke-width="0.25" opacity="0.3"/>
+
+            <g transform="translate(100,100)" fill="#8b1a1a" opacity="0.85">
+              <path d="M0,-68 C4,-62 10,-56 8,-48 C6,-40 -1,-36 0,-30 C1,-24 7,-20 6,-14 C4,-6 -2,0 0,6 L0,0 C-2,0 -4,-4 -3,-8 C-1,-14 4,-18 3,-24 C2,-30 -4,-34 -3,-42 C-2,-48 4,-54 2,-62 Z"/>
+              <path d="M0,-68 C-4,-62 -10,-56 -8,-48 C-6,-40 1,-36 0,-30 C-1,-24 -7,-20 -6,-14 C-4,-6 2,0 0,6 L0,0 C2,0 4,-4 3,-8 C1,-14 -4,-18 -3,-24 C-2,-30 4,-34 3,-42 C2,-48 -4,-54 -2,-62 Z"/>
+              <ellipse cx="0" cy="-68" rx="6" ry="4"/>
+              <ellipse cx="3" cy="-56" rx="5" ry="3.5" transform="rotate(-15,3,-56)"/>
+              <ellipse cx="-3" cy="-56" rx="5" ry="3.5" transform="rotate(15,-3,-56)"/>
+              <ellipse cx="5" cy="-44" rx="6" ry="3" transform="rotate(-25,5,-44)"/>
+              <ellipse cx="-5" cy="-44" rx="6" ry="3" transform="rotate(25,-5,-44)"/>
+              <ellipse cx="4" cy="-32" rx="5.5" ry="3" transform="rotate(-20,4,-32)"/>
+              <ellipse cx="-4" cy="-32" rx="5.5" ry="3" transform="rotate(20,-4,-32)"/>
+              <path d="M2,-8 C8,-4 14,2 12,10 C10,16 4,18 2,24 C1,28 3,32 1,36 L0,36 C-2,36 -4,30 -3,24 C-1,18 4,14 3,8 C1,2 -6,-4 -2,-8 Z" opacity="0.7"/>
+              <ellipse cx="0" cy="36" rx="5" ry="3.5"/>
+              <ellipse cx="5" cy="24" rx="5.5" ry="3" transform="rotate(-20,5,24)"/>
+              <ellipse cx="-5" cy="24" rx="5.5" ry="3" transform="rotate(20,-5,24)"/>
+              <ellipse cx="4" cy="14" rx="5" ry="3" transform="rotate(-15,4,14)"/>
+            </g>
+
+            <g transform="translate(100,100) rotate(72)" fill="#8b1a1a" opacity="0.85">
+              <path d="M0,-68 C4,-62 10,-56 8,-48 C6,-40 -1,-36 0,-30 C1,-24 7,-20 6,-14 C4,-6 -2,0 0,6 L0,0 C-2,0 -4,-4 -3,-8 C-1,-14 4,-18 3,-24 C2,-30 -4,-34 -3,-42 C-2,-48 4,-54 2,-62 Z"/>
+              <path d="M0,-68 C-4,-62 -10,-56 -8,-48 C-6,-40 1,-36 0,-30 C-1,-24 -7,-20 -6,-14 C-4,-6 2,0 0,6 L0,0 C2,0 4,-4 3,-8 C1,-14 -4,-18 -3,-24 C-2,-30 4,-34 3,-42 C2,-48 -4,-54 -2,-62 Z"/>
+              <ellipse cx="0" cy="-68" rx="6" ry="4"/>
+              <ellipse cx="3" cy="-56" rx="5" ry="3.5" transform="rotate(-15,3,-56)"/>
+              <ellipse cx="-3" cy="-56" rx="5" ry="3.5" transform="rotate(15,-3,-56)"/>
+              <ellipse cx="5" cy="-44" rx="6" ry="3" transform="rotate(-25,5,-44)"/>
+              <ellipse cx="-5" cy="-44" rx="6" ry="3" transform="rotate(25,-5,-44)"/>
+              <ellipse cx="4" cy="-32" rx="5.5" ry="3" transform="rotate(-20,4,-32)"/>
+              <ellipse cx="-4" cy="-32" rx="5.5" ry="3" transform="rotate(20,-4,-32)"/>
+              <path d="M2,-8 C8,-4 14,2 12,10 C10,16 4,18 2,24 C1,28 3,32 1,36 L0,36 C-2,36 -4,30 -3,24 C-1,18 4,14 3,8 C1,2 -6,-4 -2,-8 Z" opacity="0.7"/>
+              <ellipse cx="0" cy="36" rx="5" ry="3.5"/>
+              <ellipse cx="5" cy="24" rx="5.5" ry="3" transform="rotate(-20,5,24)"/>
+              <ellipse cx="-5" cy="24" rx="5.5" ry="3" transform="rotate(20,-5,24)"/>
+              <ellipse cx="4" cy="14" rx="5" ry="3" transform="rotate(-15,4,14)"/>
+            </g>
+
+            <g transform="translate(100,100) rotate(144)" fill="#8b1a1a" opacity="0.85">
+              <path d="M0,-68 C4,-62 10,-56 8,-48 C6,-40 -1,-36 0,-30 C1,-24 7,-20 6,-14 C4,-6 -2,0 0,6 L0,0 C-2,0 -4,-4 -3,-8 C-1,-14 4,-18 3,-24 C2,-30 -4,-34 -3,-42 C-2,-48 4,-54 2,-62 Z"/>
+              <path d="M0,-68 C-4,-62 -10,-56 -8,-48 C-6,-40 1,-36 0,-30 C-1,-24 -7,-20 -6,-14 C-4,-6 2,0 0,6 L0,0 C2,0 4,-4 3,-8 C1,-14 -4,-18 -3,-24 C-2,-30 4,-34 3,-42 C2,-48 -4,-54 -2,-62 Z"/>
+              <ellipse cx="0" cy="-68" rx="6" ry="4"/>
+              <ellipse cx="3" cy="-56" rx="5" ry="3.5" transform="rotate(-15,3,-56)"/>
+              <ellipse cx="-3" cy="-56" rx="5" ry="3.5" transform="rotate(15,-3,-56)"/>
+              <ellipse cx="5" cy="-44" rx="6" ry="3" transform="rotate(-25,5,-44)"/>
+              <ellipse cx="-5" cy="-44" rx="6" ry="3" transform="rotate(25,-5,-44)"/>
+              <ellipse cx="4" cy="-32" rx="5.5" ry="3" transform="rotate(-20,4,-32)"/>
+              <ellipse cx="-4" cy="-32" rx="5.5" ry="3" transform="rotate(20,-4,-32)"/>
+              <path d="M2,-8 C8,-4 14,2 12,10 C10,16 4,18 2,24 C1,28 3,32 1,36 L0,36 C-2,36 -4,30 -3,24 C-1,18 4,14 3,8 C1,2 -6,-4 -2,-8 Z" opacity="0.7"/>
+              <ellipse cx="0" cy="36" rx="5" ry="3.5"/>
+              <ellipse cx="5" cy="24" rx="5.5" ry="3" transform="rotate(-20,5,24)"/>
+              <ellipse cx="-5" cy="24" rx="5.5" ry="3" transform="rotate(20,-5,24)"/>
+              <ellipse cx="4" cy="14" rx="5" ry="3" transform="rotate(-15,4,14)"/>
+            </g>
+
+            <g transform="translate(100,100) rotate(216)" fill="#8b1a1a" opacity="0.85">
+              <path d="M0,-68 C4,-62 10,-56 8,-48 C6,-40 -1,-36 0,-30 C1,-24 7,-20 6,-14 C4,-6 -2,0 0,6 L0,0 C-2,0 -4,-4 -3,-8 C-1,-14 4,-18 3,-24 C2,-30 -4,-34 -3,-42 C-2,-48 4,-54 2,-62 Z"/>
+              <path d="M0,-68 C-4,-62 -10,-56 -8,-48 C-6,-40 1,-36 0,-30 C-1,-24 -7,-20 -6,-14 C-4,-6 2,0 0,6 L0,0 C2,0 4,-4 3,-8 C1,-14 -4,-18 -3,-24 C-2,-30 4,-34 3,-42 C2,-48 -4,-54 -2,-62 Z"/>
+              <ellipse cx="0" cy="-68" rx="6" ry="4"/>
+              <ellipse cx="3" cy="-56" rx="5" ry="3.5" transform="rotate(-15,3,-56)"/>
+              <ellipse cx="-3" cy="-56" rx="5" ry="3.5" transform="rotate(15,-3,-56)"/>
+              <ellipse cx="5" cy="-44" rx="6" ry="3" transform="rotate(-25,5,-44)"/>
+              <ellipse cx="-5" cy="-44" rx="6" ry="3" transform="rotate(25,-5,-44)"/>
+              <ellipse cx="4" cy="-32" rx="5.5" ry="3" transform="rotate(-20,4,-32)"/>
+              <ellipse cx="-4" cy="-32" rx="5.5" ry="3" transform="rotate(20,-4,-32)"/>
+              <path d="M2,-8 C8,-4 14,2 12,10 C10,16 4,18 2,24 C1,28 3,32 1,36 L0,36 C-2,36 -4,30 -3,24 C-1,18 4,14 3,8 C1,2 -6,-4 -2,-8 Z" opacity="0.7"/>
+              <ellipse cx="0" cy="36" rx="5" ry="3.5"/>
+              <ellipse cx="5" cy="24" rx="5.5" ry="3" transform="rotate(-20,5,24)"/>
+              <ellipse cx="-5" cy="24" rx="5.5" ry="3" transform="rotate(20,-5,24)"/>
+              <ellipse cx="4" cy="14" rx="5" ry="3" transform="rotate(-15,4,14)"/>
+            </g>
+
+            <g transform="translate(100,100) rotate(288)" fill="#8b1a1a" opacity="0.85">
+              <path d="M0,-68 C4,-62 10,-56 8,-48 C6,-40 -1,-36 0,-30 C1,-24 7,-20 6,-14 C4,-6 -2,0 0,6 L0,0 C-2,0 -4,-4 -3,-8 C-1,-14 4,-18 3,-24 C2,-30 -4,-34 -3,-42 C-2,-48 4,-54 2,-62 Z"/>
+              <path d="M0,-68 C-4,-62 -10,-56 -8,-48 C-6,-40 1,-36 0,-30 C-1,-24 -7,-20 -6,-14 C-4,-6 2,0 0,6 L0,0 C2,0 4,-4 3,-8 C1,-14 -4,-18 -3,-24 C-2,-30 4,-34 3,-42 C2,-48 -4,-54 -2,-62 Z"/>
+              <ellipse cx="0" cy="-68" rx="6" ry="4"/>
+              <ellipse cx="3" cy="-56" rx="5" ry="3.5" transform="rotate(-15,3,-56)"/>
+              <ellipse cx="-3" cy="-56" rx="5" ry="3.5" transform="rotate(15,-3,-56)"/>
+              <ellipse cx="5" cy="-44" rx="6" ry="3" transform="rotate(-25,5,-44)"/>
+              <ellipse cx="-5" cy="-44" rx="6" ry="3" transform="rotate(25,-5,-44)"/>
+              <ellipse cx="4" cy="-32" rx="5.5" ry="3" transform="rotate(-20,4,-32)"/>
+              <ellipse cx="-4" cy="-32" rx="5.5" ry="3" transform="rotate(20,-4,-32)"/>
+              <path d="M2,-8 C8,-4 14,2 12,10 C10,16 4,18 2,24 C1,28 3,32 1,36 L0,36 C-2,36 -4,30 -3,24 C-1,18 4,14 3,8 C1,2 -6,-4 -2,-8 Z" opacity="0.7"/>
+              <ellipse cx="0" cy="36" rx="5" ry="3.5"/>
+              <ellipse cx="5" cy="24" rx="5.5" ry="3" transform="rotate(-20,5,24)"/>
+              <ellipse cx="-5" cy="24" rx="5.5" ry="3" transform="rotate(20,-5,24)"/>
+              <ellipse cx="4" cy="14" rx="5" ry="3" transform="rotate(-15,4,14)"/>
+            </g>
+
+            <circle cx="100" cy="100" r="36" fill="#0d0202" stroke="#5a1010" stroke-width="0.5"/>
+            <circle cx="100" cy="100" r="34" fill="none" stroke="#3a0808" stroke-width="0.3" opacity="0.6"/>
+
+            <text x="100" y="96" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif"
+              font-size="7" font-style="italic" fill="#c8a080" letter-spacing="0.5">Romeo</text>
+            <text x="100" y="103" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif"
+              font-size="5" fill="#6b4030" letter-spacing="1">&amp;</text>
+            <text x="100" y="110" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif"
+              font-size="7" font-style="italic" fill="#c8a080" letter-spacing="0.5">Juliet</text>
+
+            <circle cx="100" cy="100" r="4" fill="#1a0505" stroke="#5a1010" stroke-width="0.5"/>
+            <circle cx="100" cy="100" r="2" fill="#0d0202"/>
+            <circle cx="100" cy="100" r="99" fill="none" stroke="#4a0a0a" stroke-width="1"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+
+    <div class="track-info">
+      <p class="track-number" id="track-number">TRACK 01 / 10</p>
+      <p class="track-title" id="track-title">I'm Not Okay (I Promise)</p>
+      <p class="track-artist" id="track-artist">My Chemical Romance</p>
+    </div>
+
+    <div class="progress-area">
+      <div class="progress-bar-bg" id="progress-bg">
+        <div class="progress-bar-fill" id="progress-fill"></div>
+      </div>
+      <div class="time-row">
+        <span id="time-current">0:00</span>
+        <span id="time-total">0:00</span>
+      </div>
+    </div>
+
+    <div class="controls">
+      <button class="ctrl-btn" id="btn-prev">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M6 6h2v12H6zm3.5 6 8.5 6V6z"/></svg>
+      </button>
+      <button class="ctrl-btn play-btn" id="btn-play">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" id="play-icon"><path d="M8 5v14l11-7z"/></svg>
+      </button>
+      <button class="ctrl-btn" id="btn-next">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M6 18l8.5-6L6 6v12zm2-8.14 5.5 3.89L8 15.14V9.86zM16 6h2v12h-2z"/></svg>
+      </button>
+    </div>
+
+    <div class="volume-area">
+      <svg class="volume-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+      </svg>
+      <input type="range" class="volume-slider" id="volume-slider" min="0" max="100" value="80" step="1"/>
+      <span class="volume-label" id="volume-label">80%</span>
+    </div>
+
+    <div class="tracklist" id="tracklist"></div>
+
+    <div class="upload-bar">
+      <p>Load your MP3 files to match each track</p>
+      <button class="upload-btn" onclick="document.getElementById('file-input').click()">+ Add MP3 Files</button>
+      <input type="file" id="file-input" accept="audio/mp3,audio/*" multiple/>
+    </div>
+  </div>
+
+  <div class="side-panel">
+    <div class="side-header">
+      <span class="side-header-label">Director's Notes</span>
+      <span class="side-header-track" id="panel-track-name"></span>
+    </div>
+    <div class="side-body" id="panel-body"></div>
+  </div>
+
+</div>
+
+<audio id="audio-el"></audio>
+
+<script>
+const TRACKS = [
+  {
+    title: "I'm Not Okay (I Promise)", artist: "My Chemical Romance",
+    src: "./audio/01 - My Chemical Romance - I'm Not Okay (I Promise).flac",
+    scene: "Act I, Scene 1 — Before the Feast",
+    when: "Romeo hasn't left his room in days. He's been wandering alone before sunrise, locking himself away, weeping — all over Rosaline, who has taken a vow of chastity and wants nothing to do with him. Benvolio finds him and tries to talk sense into him. Romeo wallows dramatically and refuses every attempt at comfort.",
+    why: "Romeo in Act I is not a tragic hero yet — he's a lovesick teenager performing his own suffering. He tells Benvolio he's fine while being visibly not fine. The title does the work Shakespeare did in four scenes in three words.",
+    lyric: "I'm not okay\nI'm not okay\nI'm not okay, you wear me out",
+    timestamp: "0:58 — the chorus drop, right as Benvolio gives up trying to reason with him"
+  },
+  {
+    title: "The Only Exception", artist: "Paramore",
+    src: "./audio/02 - Paramore - The Only Exception.flac",
+    scene: "Act II, Scene 2 — The Balcony Scene",
+    when: "Juliet is thirteen. The idea of marriage was only introduced to her hours earlier in Act I Scene 3, when her mother told her Paris wants to marry her — and Juliet's response was essentially 'if you say so.' She has no strong feelings either way. Then she meets Romeo at the feast and everything changes. On the balcony she's not defying a lifelong system — she's a girl who has just felt something for the first time and doesn't know what to do with it.",
+    why: "The song is about someone who had no framework for love at all, then suddenly having one person blow that open. That's Juliet exactly — not a rebel, just someone completely unprepared for what just happened to her.",
+    lyric: "You are the only exception\nAnd I'm on my way to believing",
+    timestamp: "2:14 — the bridge, as she says 'What's in a name? That which we call a rose / By any other name would smell as sweet'"
+  },
+  {
+    title: "Follow You", artist: "Bring Me the Horizon",
+    src: "./audio/03 - Bring Me The Horizon - Follow You.flac",
+    scene: "Act II, Scene 1 — After the Feast",
+    when: "Romeo ditches Benvolio and Mercutio the second they leave the feast. His friends call for him, joke about him, assume he's gone home — but he's scaled the orchard wall back onto Capulet property in the dark, alone, just to be near her again. He has known her for roughly two hours.",
+    why: "There's no reason for him to go back. It's dangerous, it's irrational, and it accomplishes nothing except getting him closer to her. The song captures exactly that — not romantic in a sweeping sense, just completely unable to walk away.",
+    lyric: "I'd follow you to the edges of the earth\nAnd I'd throw myself off",
+    timestamp: "1:30 — as Romeo scales the orchard wall alone in the dark"
+  },
+  {
+    title: "Do I Wanna Know?", artist: "Arctic Monkeys",
+    src: "./audio/04 - Arctic Monkeys - Do I Wanna Know_.flac",
+    scene: "Act I, Scene 5 — The Capulet Feast",
+    when: "Romeo came to the feast specifically to see Rosaline. The moment he spots Juliet across the room he asks a servant who she is. He doesn't approach her yet — he just watches, describes her in a speech to no one, and slowly moves closer. They don't speak until the end of the scene. The whole middle of it is stolen glances across a crowded room.",
+    why: "The song is the sound of that gap between noticing someone and doing anything about it. Romeo knows exactly what he wants — he just hasn't moved yet. The slow creeping tension is the whole scene.",
+    lyric: "Do I wanna know\nIf this feeling flows both ways?",
+    timestamp: "0:00 — plays from the opening of the scene, Romeo entering the hall"
+  },
+  {
+    title: "Sweater Weather", artist: "The Neighbourhood",
+    src: "./audio/05 - The Neighbourhood - Sweater Weather.flac",
+    scene: "Act II, Scene 6 — Immediately After the Wedding",
+    when: "The wedding is over in about twelve lines. Friar Lawrence performs it, warns them not to love too violently, and sends them off. Shakespeare doesn't show them being happy together — there's no honeymoon scene. The play cuts almost immediately to Mercutio and Tybalt in the street. This song fills that implied gap: the hour or so between the wedding and the moment the world ends.",
+    why: "The song has warmth but it's uneasy warmth — there's something underneath it that feels borrowed rather than owned. That's exactly the quality of whatever time Romeo and Juliet have between marrying and Tybalt dying. Beautiful and already running out.",
+    lyric: "All I am is a man\nI want the world in my hands",
+    timestamp: "1:45 — the quiet verse, playing under their last peaceful scene together"
+  },
+  {
+    title: "Creep", artist: "Radiohead",
+    src: "./audio/06- Radiohead - Creep (Acoustic).flac",
+    scene: "Act I, Scene 5 — First Sight",
+    when: "Romeo sees Juliet and delivers one of Shakespeare's most famous speeches entirely to himself — 'O, she doth teach the torches to burn bright.' He has completely forgotten Rosaline. He doesn't belong at this party. He's wearing a mask. Nobody knows who he is. And he's standing in the middle of his enemy's house staring at their daughter.",
+    why: "The entire premise of Creep is being in a place you have no right to be, watching someone you have no right to want. Romeo at the Capulet feast is that literally. 'What am I doing here?' is his internal monologue word for word.",
+    lyric: "She's running out the door\nShe's running, she run run run run",
+    timestamp: "2:30 — the final chorus, as Romeo watches her move through the crowd"
+  },
+  {
+    title: "Nobody", artist: "Mitski",
+    src: "./audio/07 - Mitski - Nobody.flac",
+    scene: "Act I, Scene 3 — The Capulet House",
+    when: "Lady Capulet calls Juliet in to tell her Paris wants to marry her. She reads Juliet almost nothing about who Paris is as a person — she describes him like a book with a beautiful cover. The Nurse talks over both of them. Juliet gives one careful, guarded answer: she'll look at him at the feast, and no further than her mother's permission allows. She doesn't argue. She doesn't get to.",
+    why: "Juliet in this scene has no voice that matters. Her mother isn't asking her opinion, the Nurse is louder than both of them, and her answer is politely meaningless. The scene is surrounded by noise and she's completely alone in it. That's the specific loneliness Mitski is writing about.",
+    lyric: "Nobody, nobody, nobody\nGod I'm so lonely",
+    timestamp: "0:50 — playing under Juliet's silent face as her mother talks about Paris"
+  },
+  {
+    title: "Tear in My Heart", artist: "twenty one pilots",
+    src: "./audio/08 - twenty one pilots - Tear in My Heart.flac",
+    scene: "Act II, Scene 6 — Friar Lawrence's Cell",
+    when: "Romeo arrives so giddy that Friar Lawrence tells him to slow down — 'These violent delights have violent ends.' Juliet arrives shortly after, and Shakespeare writes them as practically vibrating. They exchange vows in under twenty lines. It's rushed, slightly absurd, and completely genuine. The Friar marries them and they leave. That's the entire scene.",
+    why: "The play gives you almost nothing here — it's over before it starts. But what's there is pure dizzy joy. You need to feel how real this happiness is so that Act III hits the way it needs to. This song is that feeling exactly.",
+    lyric: "She's the tear in my heart, I'm alive\nShe's the tear in my heart, I'm on fire",
+    timestamp: "1:10 — the chorus, playing over them exchanging vows"
+  },
+  {
+    title: "Bulletproof Love", artist: "Pierce the Veil",
+    src: "./audio/09 - Pierce The Veil - Bulletproof Love.flac",
+    scene: "Act III, Scene 3 — Friar Lawrence's Cell, After the Banishment",
+    when: "Romeo has just killed Tybalt — Juliet's cousin — after Tybalt killed Mercutio. The Prince banishes him instead of executing him, which Friar Lawrence calls mercy. Romeo does not take it that way. He throws himself on the floor of the Friar's cell and refuses to move. He says banishment is worse than death. The Nurse arrives to tell him Juliet is devastated, and Romeo tries to stab himself. The Friar stops him and tells him to go to Juliet before dawn, then leave for Mantua.",
+    why: "The song is about a love that has already started destroying everything around it, and choosing to stay in it anyway. Romeo at this point has killed someone, lost his city, and is lying on a floor. He still can't think about anything except Juliet. That's not romantic anymore — it's something rawer than that.",
+    lyric: "Darling, you'll be okay\nI'll be the bloodstain on your shirt",
+    timestamp: "2:45 — the bridge, Romeo's farewell before exile"
+  },
+  {
+    title: "Famous Last Words", artist: "My Chemical Romance",
+    src: "./audio/10 - My Chemical Romance - Famous Last Words.flac",
+    scene: "End Credits — After Act V, Scene 3",
+    when: "The Prince's final speech is twelve lines. Both Romeo and Juliet are dead. Lord Montague announces his wife has died of grief over Romeo's exile. Capulet and Montague shake hands over the bodies of their children and promise to build gold statues of each other's kid. The Prince says 'Some will be punished, some will be pardoned.' Everyone leaves. That's the end of the play.",
+    why: "The film opened with MCR and closes with MCR. But the reason this song specifically works as the closer is that it's about choosing to keep living in a world that has cost you everything — and Romeo and Juliet made the opposite choice. 'I am not afraid to keep on living' playing over Verona's empty streets after everything is the tragedy summed up in one line.",
+    lyric: "I am not afraid to keep on living\nI am not afraid to walk this world alone",
+    timestamp: "3:20 — the final chorus, over the last shot of Verona at dawn"
+  }
+];
+
+const DB_NAME = 'rj-player';
+const DB_STORE = 'tracks';
+let db = null;
+let blobs = new Array(TRACKS.length).fill(null);
+let current = 0;
+let isPlaying = false;
+
+const audio = document.getElementById('audio-el');
+const cd = document.getElementById('cd-disc');
+const playIcon = document.getElementById('play-icon');
+const trackNumber = document.getElementById('track-number');
+const trackTitle = document.getElementById('track-title');
+const trackArtist = document.getElementById('track-artist');
+const progressFill = document.getElementById('progress-fill');
+const timeCurrent = document.getElementById('time-current');
+const timeTotal = document.getElementById('time-total');
+const tracklist = document.getElementById('tracklist');
+const volumeSlider = document.getElementById('volume-slider');
+const volumeLabel = document.getElementById('volume-label');
+const panelTrackName = document.getElementById('panel-track-name');
+const panelBody = document.getElementById('panel-body');
+
+function openDB() {
+  return new Promise((res, rej) => {
+    const req = indexedDB.open(DB_NAME, 1);
+    req.onupgradeneeded = e => e.target.result.createObjectStore(DB_STORE);
+    req.onsuccess = e => res(e.target.result);
+    req.onerror = () => rej(req.error);
+  });
+}
+
+function dbSet(key, val) {
+  return new Promise((res, rej) => {
+    const tx = db.transaction(DB_STORE, 'readwrite');
+    tx.objectStore(DB_STORE).put(val, key);
+    tx.oncomplete = res;
+    tx.onerror = () => rej(tx.error);
+  });
+}
+
+function dbGet(key) {
+  return new Promise((res, rej) => {
+    const tx = db.transaction(DB_STORE, 'readonly');
+    const req = tx.objectStore(DB_STORE).get(key);
+    req.onsuccess = () => res(req.result);
+    req.onerror = () => rej(req.error);
+  });
+}
+
+function fmt(s) {
+  if (isNaN(s)) return '0:00';
+  return `${Math.floor(s/60)}:${Math.floor(s%60).toString().padStart(2,'0')}`;
+}
+
+function parseTimestamp(str) {
+  const match = str.match(/(\d+):(\d{2})/);
+  if (!match) return null;
+  return parseInt(match[1]) * 60 + parseInt(match[2]);
+}
+
+function updatePanel(index) {
+  const t = TRACKS[index];
+  panelTrackName.textContent = t.title;
+  const lyricLines = t.lyric.split('\n').map(l => `<div class="lyric-line">${l}</div>`).join('');
+  const secs = parseTimestamp(t.timestamp);
+  const tsHtml = secs !== null
+    ? `<div class="lyric-timestamp clickable-ts" data-secs="${secs}" title="Jump to this moment">${t.timestamp} &#9654;</div>`
+    : `<div class="lyric-timestamp">${t.timestamp}</div>`;
+  panelBody.innerHTML = `
+    <span class="scene-tag">${t.scene}</span>
+    <h3>When it plays</h3>
+    <p>${t.when}</p>
+    <div class="lyric-block">${lyricLines}${tsHtml}</div>
+    <hr class="side-divider"/>
+    <h3>Why this song</h3>
+    <p>${t.why}</p>
+  `;
+}
+
+function renderTracklist() {
+  tracklist.innerHTML = '';
+  TRACKS.forEach((t, i) => {
+    const row = document.createElement('div');
+    row.className = 'track-row' + (i === current ? ' active' : '');
+    row.innerHTML = `
+      <span class="trow-num">${String(i+1).padStart(2,'0')}</span>
+      <div class="trow-info">
+        <div class="trow-title">${t.title}</div>
+        <div class="trow-artist">${t.artist}</div>
+      </div>
+      ${blobs[i] ? '' : '<span class="no-file">no file</span>'}
+    `;
+    row.addEventListener('click', () => loadTrack(i, true));
+    tracklist.appendChild(row);
+  });
+}
+
+function updateHeader() {
+  const t = TRACKS[current];
+  trackNumber.textContent = `TRACK ${String(current+1).padStart(2,'0')} / ${TRACKS.length}`;
+  trackTitle.textContent = t.title;
+  trackArtist.textContent = t.artist;
+}
+
+function loadTrack(index, autoplay = false, seekTo = null) {
+  current = index;
+  updateHeader();
+  updatePanel(index);
+  renderTracklist();
+  const src = blobs[current]
+    ? URL.createObjectURL(blobs[current])
+    : TRACKS[current].src || '';
+  if (src) {
+    audio.src = src;
+    if (seekTo !== null) {
+      const doSeek = () => {
+        audio.currentTime = seekTo;
+        audio.play();
+        setPlaying(true);
+      };
+      if (audio.readyState >= 2) {
+        doSeek();
+      } else {
+        audio.addEventListener('canplay', doSeek, { once: true });
+      }
+    } else if (autoplay) {
+      audio.play();
+      setPlaying(true);
+    } else {
+      setPlaying(false);
+    }
+  } else {
+    audio.src = '';
+    setPlaying(false);
+    timeCurrent.textContent = '0:00';
+    timeTotal.textContent = '0:00';
+    progressFill.style.width = '0%';
+  }
+}
+
+function setPlaying(val) {
+  isPlaying = val;
+  if (val) {
+    cd.classList.add('spinning');
+    playIcon.innerHTML = '<path d="M6 19h4V5H6v14zm8-14v14h4V5h-4z"/>';
+  } else {
+    cd.classList.remove('spinning');
+    playIcon.innerHTML = '<path d="M8 5v14l11-7z"/>';
+  }
+}
+
+function matchTrack(filename) {
+  const name = filename.toLowerCase().replace(/\.[^.]+$/, '');
+  let bestMatch = -1, bestScore = 0;
+  TRACKS.forEach((t, i) => {
+    let score = 0;
+    t.title.toLowerCase().split(' ').forEach(w => { if (w.length > 2 && name.includes(w)) score += 2; });
+    t.artist.toLowerCase().split(' ').forEach(w => { if (w.length > 2 && name.includes(w)) score += 1; });
+    if (score > bestScore) { bestScore = score; bestMatch = i; }
+  });
+  return bestScore > 0 ? bestMatch : -1;
+}
+
+document.getElementById('btn-play').addEventListener('click', () => {
+  if (!blobs[current] && !TRACKS[current].src) return;
+  if (isPlaying) { audio.pause(); setPlaying(false); }
+  else { audio.play(); setPlaying(true); }
+});
+
+document.getElementById('btn-prev').addEventListener('click', () => {
+  loadTrack((current - 1 + TRACKS.length) % TRACKS.length, isPlaying);
+});
+
+document.getElementById('btn-next').addEventListener('click', () => {
+  loadTrack((current + 1) % TRACKS.length, isPlaying);
+});
+
+audio.addEventListener('timeupdate', () => {
+  if (!audio.duration) return;
+  progressFill.style.width = (audio.currentTime / audio.duration * 100) + '%';
+  timeCurrent.textContent = fmt(audio.currentTime);
+  timeTotal.textContent = fmt(audio.duration);
+});
+
+audio.addEventListener('ended', () => loadTrack((current + 1) % TRACKS.length, true));
+
+document.getElementById('progress-bg').addEventListener('click', (e) => {
+  if (!audio.duration) return;
+  const rect = e.currentTarget.getBoundingClientRect();
+  audio.currentTime = ((e.clientX - rect.left) / rect.width) * audio.duration;
+});
+
+document.getElementById('file-input').addEventListener('change', async (e) => {
+  const uploaded = Array.from(e.target.files);
+  for (const file of uploaded) {
+    let idx = matchTrack(file.name);
+    if (idx === -1) {
+      for (let i = 0; i < blobs.length; i++) { if (!blobs[i]) { idx = i; break; } }
+    }
+    if (idx === -1) continue;
+    blobs[idx] = file;
+    await dbSet(idx, file);
+  }
+  renderTracklist();
+  if (blobs[current] && !isPlaying) loadTrack(current, false);
+});
+
+panelBody.addEventListener('click', (e) => {
+  const ts = e.target.closest('.clickable-ts');
+  if (!ts) return;
+  const secs = parseFloat(ts.dataset.secs);
+  if (audio.src && audio.src !== window.location.href) {
+    const doSeek = () => {
+      audio.currentTime = secs;
+      audio.play();
+      setPlaying(true);
+    };
+    if (audio.readyState >= 2) {
+      doSeek();
+    } else {
+      audio.addEventListener('canplay', doSeek, { once: true });
+    }
+  }
+});
+
+audio.volume = 0.8;
+volumeSlider.addEventListener('input', () => {
+  audio.volume = volumeSlider.value / 100;
+  volumeLabel.textContent = volumeSlider.value + '%';
+});
+
+async function init() {
+  db = await openDB();
+  for (let i = 0; i < TRACKS.length; i++) {
+    const stored = await dbGet(i);
+    if (stored) blobs[i] = stored;
+  }
+  renderTracklist();
+  updateHeader();
+  updatePanel(0);
+  if (blobs[current]) loadTrack(current, false);
+}
+
+init();
+</script>
+</body>
+</html>
